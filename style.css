@@ -1,0 +1,491 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-image: url("https://4kwallpapers.com/images/wallpapers/egyptian-pyramids-1920x1080-15514.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center;
+  color: white;
+}
+
+/* الهيدر - نفس تصميم الشريط السفلي */
+header {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+}
+
+/* شعار SHC */
+.welcome {
+  color: white;
+  font-family: sans-serif;
+  cursor: pointer;
+  animation: zoomIn 1.5s ease forwards;
+}
+
+.link {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.link:hover {
+  transform: scale(1.1);
+  text-shadow: 0 0 10px #fff;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* مجموعة الأزرار */
+.top-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+/* الأزرار */
+.badge {
+  position: relative;
+  color: white;
+  font-weight: bold;
+  padding: 8px 15px;
+  border: 1px solid white;
+  border-radius: 10px 0 10px 0;
+  font-family: 'Segoe UI', sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  background: transparent;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.badge:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+/* القائمة المنسدلة بخلفية زجاجية */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 5px 0;
+  display: none;
+  flex-direction: column;
+  min-width: 170px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: fadeDrop 0.4s ease forwards;
+}
+
+@keyframes fadeDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  display: block;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+  font-weight: 500;
+}
+
+.dropdown a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding-left: 18px;
+}
+
+.badge:hover .dropdown {
+  display: flex;
+}
+
+/* المحتوى */
+.content {
+  text-align: center;
+  margin-top: 140px;
+  padding: 0 30px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.faculty {
+  font-size: 42px;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: translateY(30px);
+  animation: slideUp 1.2s ease forwards;
+}
+
+.facultyz {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 30px auto 0;
+  color: rgb(240, 240, 240);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: slideUp 1.5s ease forwards;
+  animation-delay: 0.5s;
+}
+
+/* أنيميشنات النص */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.credits-bar {
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #ddd;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;                /* مخفي افتراضيًا */
+  transform: translateY(50px); /* ينزل شويه */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 999;
+}
+
+/* عند ظهوره */
+.credits-bar.show-on-scroll {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.credits-bar span {
+  color: #00ff88;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.credits-bar p {
+  margin: 0;
+}
+
+
+/* ====== صندوق المحتوى الرئيسي ====== */
+.main-box {
+  max-width: 900px;
+  margin: 160px auto 50px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.main-box img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,255,136,0.5);
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.main-box img:hover {
+  transform: scale(1.05);
+}
+
+.main-box h2 {
+  font-size: 28px;
+  color: #00ff88;
+  margin-bottom: 15px;
+}
+
+.main-box p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.main-box a {
+  color: #00ff88;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.main-box a:hover {
+  text-decoration: underline;
+}
+
+/* ====== البوكسات أسفل الصورة ====== */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.info-cards .card {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 15px 20px;
+  width: 250px;
+  min-height: 120px;
+  color: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.info-cards .card:hover {
+  transform: translateY(-5px);
+}
+
+/* ====== الشريط السفلي ====== */
+.credits-bar {
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #ddd;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.credits-bar span {
+  color: #00ff88;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.credits-bar p {
+  margin: 0;
+}
+
+/* ====== المسافة أسفل الصفحة ====== */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 60px; /* مسافة أسفل البوكسات */
+}
+
+/* ====== البوكسات ====== */
+.info-cards .card {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 20px 25px;
+  width: 250px;
+  min-height: 130px;
+  color: white;
+  box-shadow: 0 0 15px rgba(0,255,136,0.3);
+  transition: transform 0.3s ease;
+}
+
+.info-cards .card:hover {
+  transform: translateY(-5px);
+}
+
+/* ====== تحسين أول بوكس ====== */
+.info-cards .card:first-child h3 {
+  color: #f1f1f1;
+  font-size: 20px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-cards .card:first-child ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.info-cards .card:first-child ul li {
+  margin-bottom: 8px;
+}
+
+.info-cards .card:first-child ul li a {
+  color: #f1f1f1;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.info-cards .card:first-child ul li a:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+
+/* بوكس الصورة */
+.image-box {
+  max-width: 400px;
+  margin: 160px auto 30px; /* بعد الهيدر */
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+/* الصورة داخل البوكس مع إطار حواف كاملة */
+.image-box img {
+  width: 100%;
+  border-radius: 15px; /* حواف البوكس + الصورة متناسقة */
+  border: 4px solid #00ff88; /* إطار أخضر */
+  box-shadow: 0 0 20px rgba(0,255,136,0.6); /* ظل خفيف */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+}
+
+.image-box img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0,255,136,0.8);
+}
+
+/* ====== إظهار العناصر عند الوصول لآخر الصفحة لجميع الشاشات ====== */
+@media screen and (max-width: 768px) {
+  .credits-bar {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .credits-bar.show-on-scroll {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .info-cards {
+    margin-bottom: 80px; /* مسافة أسفل البوكسات لتجنب تداخل مع footer */
+  }
+
+  .image-box {
+    margin: 120px 15px 20px; /* قلل المسافة بين الصورة والكروت */
+    max-width: 90%;
+  }
+
+  .main-box {
+    margin: 140px 15px 20px;
+    padding: 15px;
+  }
+}
+
+/* أصغر من 480px (موبايل صغير) */
+@media screen and (max-width: 480px) {
+  .info-cards .card {
+    width: 90%;
+  }
+
+  .main-box h2 {
+    font-size: 22px;
+  }
+
+  .main-box p {
+    font-size: 14px;
+  }
+
+  .image-box img {
+    border-width: 3px; /* تخفيف إطار الصورة على الشاشات الصغيرة */
+  }
+}
+
+
+
+/* الأجهزة اللوحية */
+@media screen and (max-width: 768px) {
+  header {
+    justify-content: center; /* توسيط المحتوى */
+    gap: 10px;
+  }
+
+  header .nav {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  header .nav .nav-item {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+/* الموبايل */
+@media screen and (max-width: 480px) {
+  header {
+    flex-direction: column; /* ترتيب عمودي */
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  header .nav {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+  }
+
+  header .nav .nav-item {
+    width: 90%;
+    text-align: center;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+}
